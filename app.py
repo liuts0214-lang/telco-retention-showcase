@@ -60,7 +60,6 @@ def shap_figure(features):
 
 st.set_page_config(page_title="Telco churn and retention", layout="wide")
 st.title("Customer churn and retention suggestions")
-st.caption("Research prototype using 150 sampled test customers and saved recommendation outputs")
 
 try:
     customers, recommendations = load_data()
@@ -109,7 +108,6 @@ with explanation_column:
     st.subheader("Leading SHAP contributions")
     figure = shap_figure(json.loads(customer["top_five_json"]))
     st.pyplot(figure, clear_figure=True)
-    st.caption("Red raises the original forest score; blue lowers it. The probability above was calibrated separately.")
 
 st.subheader("Retention suggestions for the same customer")
 repeat = st.radio("Generated response", [1, 2, 3], horizontal=True)
@@ -120,5 +118,3 @@ for column, condition in zip(columns, ("generic", "basic", "full")):
         with st.container(border=True):
             st.markdown(f"#### {CONDITION_NAMES[condition]}")
             st.write(recommendations[(customer_id, condition, response_repeat)])
-
-st.caption("Suggestions are saved experimental outputs. Selecting a customer does not make a new API request or establish the effect of an intervention.")
